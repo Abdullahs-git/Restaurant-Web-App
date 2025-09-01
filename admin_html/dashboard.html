@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.css">
+    <style>
+        :root {
+            --primary: #FEA116;
+            --light: #F1F8FF;
+            --dark: #0F172B;
+        }
+        /* General Styles */
+        body {
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        /* Header Section */
+        header {
+            background: linear-gradient(rgba(15, 23, 43, .9), rgba(15, 23, 43, .9)), url('https://via.placeholder.com/1920x400');
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            color: var(--light);
+            padding: 50px 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 36px;
+            margin: 0;
+        }
+        header p {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+        /* Dashboard Section */
+        .dashboard {
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .dashboard h4 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+        /* Buttons */
+        .row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .dash-btn {
+            text-decoration: none;
+        }
+        .dash-btn .sec {
+            padding: 40px;
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            font-size: 20px;
+            background: linear-gradient(to right, var(--dark), var(--primary));
+            color: var(--light);
+            text-align: center;
+            width: 250px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        .dash-btn .sec:hover {
+            transform: scale(1.05);
+            background: linear-gradient(to right, var(--primary), var(--dark));
+        }
+        /* Message Section */
+        .msg {
+            background-color: var(--primary);
+            color: var(--dark);
+            text-align: center;
+            padding: 10px;
+            margin: 20px auto;
+            border-radius: 5px;
+            max-width: 90%;
+            font-size: 16px;
+        }
+        /* Footer */
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            padding: 10px 0;
+            background-color: var(--dark);
+            color: var(--light);
+            font-size: 14px;
+            z-index: 1000;
+        }
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>SHAHZAD TIKKA SHOP</h1>
+        <p>Admin Dashboard</p>
+    </header>
+    <!-- Placeholder for Session Message -->
+    <div class="msg">
+        Welcome to admin dashboard.
+    </div>
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <h4>Dashboard</h4>
+        <div class="row">
+            <a class="dash-btn" href="food-list.html">
+              <div class="sec">Foods</div>
+            </a>
+            <a class="dash-btn" href="category-list.html">
+              <div class="sec">Categories</div>
+            </a>
+            <a class="dash-btn" href="order-list.html">
+              <div class="sec">Orders</div>
+            </a>
+            <a class="dash-btn" href="Contact-details.html">
+              <div class="sec">Suggestions</div>
+            </a>
+            <a class="dash-btn" href="prebooking-list.html">
+              <div class="sec">Pre-Bookings</div>
+            </a>
+            <a class="dash-btn" href="suggestion-box-list.html">
+              <div class="sec">Suggestion Box</div>
+            </a>
+          </div>
+          
+    </div>
+    <!-- Footer -->
+    <footer>
+        Distributed By <a href="#">Areej, Arfa, Ayesha</a>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.js"></script>
+</body>
+</html>

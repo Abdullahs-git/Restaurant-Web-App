@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Order</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.css">
+    <script type="module" src="js/order-add.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: floralwhite;
+            color: #333;
+        }
+        .section {
+            padding: 20px;
+        }
+        .white-text {
+            color: white;
+        }
+        .form-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: darkgrey;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .form-container h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .input-field label {
+            color: white;
+        }
+        .input-field input {
+            color: white;
+        }
+        .btn {
+            margin: 0 10px;
+            background-color: dimgrey;
+        }
+        .btn:hover {
+            background-color: darkslategrey;
+        }
+        .error-msg {
+            background-color: ghostwhite;
+            color: black;
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="section white-text">
+            <h2 align="center">SHAHZAD TIKKA SHOP</h2>
+            <h4 align="center">Add Order</h4>
+        </div>
+        <div class="section center">
+            <!-- Static message placeholder -->
+            <div class="error-msg">
+                <p>Welcome to admin dashboard</p>
+            </div>
+            <form id="orderform">
+                <div class="row">
+                    <div class="col s6">
+                        <div class="input-field">
+                            <input id="customer_name" name="customer_name" type="text" class="validate" required>
+                            <label for="customer_name"><b>Customer Name:</b></label>
+                        </div>
+                    </div>
+                    <div class="col s6">
+                        <div class="input-field">
+                            <input id="phone_number" name="phone_number" type="text" class="validate" required>
+                            <label for="phone_number"><b>Phone Number:</b></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col s6">
+                        <div class="input-field">
+                            <select id="food_item" name="food_item" class="browser-default" required>
+                                <option value="" disabled selected>Select Food Item</option>
+                                <option value="Grill Fish">Grill Fish</option>
+                                <option value="Kala Rahu Grill/Fry">Kala Rahu Grill/Fry</option>
+                                <option value="Finger Fish Boneless Fry">Finger Fish Boneless Fry</option>
+                            </select>
+                            <label for="food_item"><b>Food Item:</b></label>
+                        </div>
+                    </div>
+                    <div class="col s6">
+                        <div class="input-field">
+                            <input id="quantity" name="quantity" type="number" class="validate" min="1" required>
+                            <label for="quantity"><b>Quantity:</b></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col s12">
+                        <div class="input-field">
+                            <input id="total_price" name="total_price" type="number" class="validate" step="0.01" required>
+                            <label for="total_price"><b>Total Price:</b></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col s12">
+                        <div class="section right">
+                            <a href="order-list.html" class="waves-effect waves-light btn">Dismiss</a>
+                        </div>
+                        <div class="section right">
+                            <button type="submit" class="waves-effect waves-light btn">Add Order</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.js"></script>
+</body>
+</html>

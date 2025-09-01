@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <!-- Firebase Database -->
+    <script type="module" src="js/signup.js"></script>
+    <style>
+        /* Reset some basic styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Background and container */
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100%;
+        }
+
+        /* Styling the form */
+        .form-wrapper {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* Input styling */
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-size: 15px;
+            color: #444;
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #d1d8e0;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #333;
+            background-color: #f9f9fb;
+            transition: border-color 0.3s ease-in-out;
+        }
+
+        .input-group input:focus {
+            border-color: #007BFF;
+            outline: none;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+        }
+
+        /* Error message styling */
+        .error-message {
+            font-size: 14px;
+            color: #dc3545;
+            margin-top: 8px;
+            display: none;
+        }
+
+        /* Button styling */
+        .btn {
+            width: 100%;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease-in-out;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #5a7de9, #9666d8);
+        }
+
+        /* Redirect text */
+        .redirect-text {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .redirect-text a {
+            color: #007BFF;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .redirect-text a:hover {
+            color: #0056b3;
+        }
+
+        /* Responsive design */
+        @media (max-width: 480px) {
+            .form-wrapper {
+                padding: 30px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-wrapper shadow">
+            <h2>Sign Up</h2>
+            <form id="signupform">
+                <div class="input-group">
+                    <label for="email-signup">Email Address</label>
+                    <input type="email" id="email-signup" placeholder="Enter email" required>
+                </div>
+                <div class="input-group">
+                    <label for="password-signup">Password</label>
+                    <input type="password" id="password-signup" placeholder="Password" required>
+                </div>
+                <div class="input-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+                    <div class="error-message" id="error-message">Passwords do not match</div>
+                </div>
+                <button type="submit" class="btn" id="signup-btn">Sign Up</button>
+            </form>
+            <div class="redirect-text">
+                Already have an account? <a href="login.html">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if passwords match
+        document.getElementById('confirm-password').addEventListener('input', function () {
+            const password = document.getElementById('password-signup').value;
+            const confirmPassword = this.value;
+            const errorMessage = document.getElementById('error-message');
+            if (password !== confirmPassword) {
+                errorMessage.style.display = 'block';
+            } else {
+                errorMessage.style.display = 'none';
+            }
+        });
+
+        // Form submission handler
+        document.querySelector('#signupform').addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            const email = document.getElementById('email-signup').value;
+            const password = document.getElementById('password-signup').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            // Validate passwords
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            try {
+                // Call Firebase signup function (ensure this is implemented in signup.js)
+                await signUpWithEmailAndPassword(email, password);
+                alert("Sign up successful! Redirecting to login...");
+                window.location.href = 'login.html'; // Redirect to login page
+            } catch (error) {
+                console.error('Sign Up Error:', error);
+
+                // Display user-friendly error messages
+                let errorMessage = 'An error occurred. Please try again.';
+                if (error.code === 'auth/email-already-in-use') {
+                    errorMessage = 'This email is already registered. Please log in.';
+                } else if (error.code === 'auth/weak-password') {
+                    errorMessage = 'Password should be at least 6 characters long.';
+                }
+
+                alert(`Error: ${errorMessage}`);
+            }
+        });
+    </script>
+</body>
+</html>

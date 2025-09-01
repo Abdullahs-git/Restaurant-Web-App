@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <script type="module" src="js/category-list.js"></script>
+    <style>
+        :root {
+            --primary: #FEA116;
+            --light: #F1F8FF;
+            --dark: #0F172B;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: var(--dark);
+            color: var(--light);
+            text-align: center;
+            padding: 40px 20px;
+        }
+        header h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 36px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: var(--dark);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            color: var(--light);
+        }
+        .btn {
+            background-color: var(--primary);
+            font-weight: bold;
+            border-radius: 8px;
+        }
+        .btn:hover {
+            background-color: #d32f2f;
+        }
+        .btn-container {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .category-item {
+            background-color: #fff;
+            color: var(--dark);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease-in-out;
+            position: relative;
+        }
+        .category-item:hover {
+            transform: translateY(-5px);
+        }
+        .category-item h4 {
+            margin: 10px 0;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .category-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        .edit-btn, .delete-btn {
+            padding: 8px 15px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.2s;
+        }
+        .edit-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .delete-btn {
+            background-color: #E53935;
+            color: white;
+        }
+        .edit-btn:hover {
+            background-color: #388E3C;
+        }
+        .delete-btn:hover {
+            background-color: #C62828;
+        }
+        footer {
+            text-align: center;
+            padding: 10px 0;
+            background-color: var(--dark);
+            color: var(--light);
+            margin-top: 20px;
+        }
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>SHAHZAD TIKKA SHOP</h1>
+        <p>Category List</p>
+    </header>
+    <main>
+        <div class="container">
+            <div class="btn-container">
+                <a href="category-add.html" class="waves-effect waves-light btn">+ Add New Category</a>
+            </div>
+            <h3>Available Categories</h3>
+            <div class="category-list" id="categoryList">
+                <!-- Categories will be dynamically added here -->
+            </div>
+        </div>
+    </main>
+    <footer>
+        <a href="category-add.html">Add New Category</a>
+    </footer>
+</body>
+</html>

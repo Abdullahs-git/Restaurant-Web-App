@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Contact Submissions</title>
+  <style>
+    :root {
+      --primary: #FEA116;
+      --light: #F1F8FF;
+      --dark: #0F172B;
+    }
+
+    /* General Styles */
+    body {
+      font-family: 'Nunito', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--light);
+      color: var(--dark);
+      min-height: 100vh; /* Ensure the body takes up the full viewport height */
+      display: flex;
+      flex-direction: column; /* Arrange children in a column */
+    }
+
+    /* Header Section */
+    header {
+      background: linear-gradient(rgba(15, 23, 43, .9), rgba(15, 23, 43, .9));
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      color: var(--light);
+      padding: 50px 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 36px;
+      margin: 0;
+    }
+    header p {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1; /* Allow the main content to grow and push the footer to the bottom */
+      padding-bottom: 60px; /* Add space for the fixed footer */
+    }
+
+    /* Table Styling */
+    table {
+      width: 90%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background-color: var(--light);
+      box-shadow: 0 0 45px rgba(0, 0, 0, .08);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+    th {
+      background-color: var(--primary);
+      color: var(--light);
+      font-weight: bold;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    /* Footer Section */
+    footer {
+      position: fixed; /* Fix the footer at the bottom */
+      bottom: 0; /* Stick it to the bottom */
+      left: 0;
+      width: 100%; /* Full width */
+      text-align: center;
+      padding: 10px 0;
+      background-color: var(--dark);
+      color: var(--light);
+      font-size: 14px;
+      z-index: 1000; /* Ensure it stays above other elements */
+    }
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>SHAHZAD TIKKA SHOP</h1>
+    <p>Admin Panel - Contact Submissions</p>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Table -->
+    <table id="submissionsTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Subject</th>
+          <th>Message</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Data will be dynamically inserted here -->
+      </tbody>
+    </table>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    Distributed By <a href="#">Areej, Arfa, Ayesha</a>
+  </footer>
+
+  <!-- Script to Fetch Data -->
+  <script type="module" src="js/Contact-details.js"></script>
+</body>
+</html>

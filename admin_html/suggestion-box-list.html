@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Suggestion Box</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.css" rel="stylesheet" />
+  <style>
+    body { padding: 20px; font-family: Arial; background: #f9f9f9; }
+    h4 { color: #6a1b9a; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 10px; }
+    th { background-color: #eee; }
+  </style>
+</head>
+<body>
+  <h4>Suggestion Box Submissions</h4>
+  <table>
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Phone</th>
+        <th>Suggestion</th>
+        <th>Timestamp</th>
+      </tr>
+    </thead>
+    <tbody id="suggestionTableBody"></tbody>
+  </table>
+
+  <!-- Modular Firebase scripts -->
+  <script type="module" src="js/suggestion-box-list.js"></script>
+</body>
+</html>

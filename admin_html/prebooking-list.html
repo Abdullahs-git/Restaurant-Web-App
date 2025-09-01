@@ -1,0 +1,36 @@
+<!-- prebooking.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pre-Bookings</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.css" rel="stylesheet" />
+  <style>
+    body { padding: 20px; font-family: Arial; background: #f9f9f9; }
+    h4 { color: #6a1b9a; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 10px; }
+    th { background-color: #eee; }
+  </style>
+</head>
+<body>
+  <h4>All Table Pre-Bookings</h4>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Guests</th>
+        <th>Special Request</th>
+      </tr>
+    </thead>
+    <tbody id="bookingTableBody"></tbody>
+  </table>
+
+  <!-- Use Firebase v11 modules and your config -->
+  <script type="module" src="js/firebaseConfig.js"></script>
+  <script type="module" src="js/prebooking-list.js"></script>
+</body>
+</html>
